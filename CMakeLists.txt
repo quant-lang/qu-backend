@@ -30,7 +30,7 @@ option(QUANT_BACKEND_WARNINGS_AS_ERRORS
 # ---------------------------------------------------------------------------
 
 set(QUANT_BACKEND_KNOWN_TARGETS
-    "x86_64-linux;aarch64-linux;x86_64-windows;aarch64-zeropoint")
+    "x86_64-linux;aarch64-linux;x86_64-windows;aarch64-zeropoint;x86_64-superos")
 
 if(NOT DEFINED QUANT_BACKENDS OR QUANT_BACKENDS STREQUAL "")
   set(QUANT_BACKENDS "${QUANT_BACKEND_KNOWN_TARGETS}")

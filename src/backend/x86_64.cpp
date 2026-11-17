@@ -301,5 +301,6 @@ void Emitter::cvt_ss_to_sd_rr(uint8_t dst, uint8_t src) { u8(0xF3); emit_modrm_r
 void Emitter::leave() { u8(0xC9); }
 void Emitter::ret() { u8(0xC3); }
 void Emitter::syscall() { u8(0x0F); u8(0x05); }
+void Emitter::int80() { u8(0xCD); u8(0x80); }
 
 } // namespace quant::codegen::x86

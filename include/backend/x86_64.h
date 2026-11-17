@@ -156,6 +156,8 @@ public:
     void leave();
     void ret();
     void syscall();
+    // Legacy software interrupt used by the SUPER OS ABI.
+    void int80();
 };
 
 } // namespace quant::codegen::x86

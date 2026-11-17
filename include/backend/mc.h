@@ -20,6 +20,7 @@ enum class TargetOS : uint8_t {
     Linux,
     Windows,
     ZeroPoint,  // AArch64-only: single-buffer syscalls, PIC, no exit yet.
+    SuperOS,    // SUPER OS: x86-64 ring-3 ELF, int 0x80 syscalls.
 };
 
 // An (architecture, OS) pair identifying one compilation target.

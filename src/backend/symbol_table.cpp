@@ -21,6 +21,12 @@ namespace quant::codegen {
 
     std::string abi_name(const IRFunction& fn) {
         if (fn.is_extern) {
+            // An explicit @export name on an extern declaration pins the
+            // external symbol, so Quant code can call hand-written assembly
+            // or C helpers by their real name.
+            if (!fn.export_name.empty()) {
+                return fn.export_name;
+            }
             return "qk_" + asm_mangle(fn.name);
         }
         return function_name(fn);

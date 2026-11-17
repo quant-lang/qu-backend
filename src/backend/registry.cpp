@@ -21,6 +21,9 @@ const Target* make_x86_64_windows();
 #ifdef QUANT_TARGET_aarch64_zeropoint
 const Target* make_aarch64_zeropoint();
 #endif
+#ifdef QUANT_TARGET_x86_64_superos
+const Target* make_x86_64_superos();
+#endif
 
 } // namespace quant::codegen
 
@@ -65,6 +68,13 @@ constexpr Entry kEntries[] = {
     {"aarch64-zeropoint", TargetArch::AARCH64, TargetOS::ZeroPoint,
 #ifdef QUANT_TARGET_aarch64_zeropoint
      &make_aarch64_zeropoint
+#else
+     nullptr
+#endif
+    },
+    {"x86_64-superos", TargetArch::X86_64, TargetOS::SuperOS,
+#ifdef QUANT_TARGET_x86_64_superos
+     &make_x86_64_superos
 #else
      nullptr
 #endif
