@@ -10,6 +10,7 @@ enum class TargetAbi : uint8_t { SysV, Win64, AAPCS64 };
 enum class ObjectFormat : uint8_t { ELF, PE };
 
 enum class TargetArch : uint8_t {
+    Unknown,
     X86_64,
     AARCH64,
 };
@@ -17,6 +18,7 @@ enum class TargetArch : uint8_t {
 // Target operating system / ABI. Determines the syscall layer and
 // executable flavor (see targets.h, AArch64ISel, elf/pe writers).
 enum class TargetOS : uint8_t {
+    Unknown,
     Linux,
     Windows,
     ZeroPoint,  // AArch64-only: single-buffer syscalls, PIC, no exit yet.
