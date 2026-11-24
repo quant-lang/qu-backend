@@ -38,10 +38,13 @@ namespace quant::codegen {
             }
 
             void emit_exit(CodeEmitter& out, int value) const override {
+                // ZeroPoint reserves syscall 20 for exit, but the kernel does
+                // not implement it yet. Do not reuse the Linux exit number:
+                // park the thread the same way emit_entry does after main.
+                (void)value;
                 auto& text = out.aarch64();
-                text.mov_imm64(aarch64::X0, static_cast<uint64_t>(value));
-                text.mov_imm64(aarch64::X8, 93);
-                text.svc();
+                text.wfe();
+                text.b(-4);
             }
 
             void emit_mem_reserve(CodeEmitter&, uint64_t) const override {
