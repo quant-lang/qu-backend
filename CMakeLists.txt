@@ -101,12 +101,13 @@ endif()
 # ---------------------------------------------------------------------------
 
 set(QUANT_BACKEND_SOURCES
+    src/backend/abi.cpp
     src/backend/backend_error.cpp
     src/backend/code_emitter.cpp
     src/backend/native_backend.cpp
     src/backend/registry.cpp
     src/backend/symbol_table.cpp
-    src/qu-ir/dump.cpp
+    src/qu-ir/dump.cpp 
 )
 
 foreach(_backend IN LISTS QUANT_BACKENDS)

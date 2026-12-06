@@ -1,4 +1,5 @@
 #include "abi.h"
+#include <cstdlib>
 
 namespace quant::codegen::mc {
 namespace {
@@ -326,7 +327,9 @@ const AbiInfo& abi_info(TargetAbi abi, TargetArch arch) {
      * Invalid ABI/architecture combinations are programmer errors.
      * Returning a valid ABI here would hide backend bugs.
      */
-    __builtin_trap();
+    std::fprintf(stderr, "invalid ABI/arch combination: abi=%u arch=%u\n",
+                 static_cast<unsigned>(abi), static_cast<unsigned>(arch));
+    std::abort();
 }
 
 const SyscallAbiInfo* syscall_abi_info(TargetArch arch, TargetOS os) {
